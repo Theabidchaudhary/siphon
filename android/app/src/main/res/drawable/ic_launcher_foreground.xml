@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vessel glyph: a simple open container that holds what you save — two
+     shapes only, so it stays legible at launcher-icon size. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M37,35 L37,64 C37,69 43,73 54,73 C65,73 71,69 71,64 L71,35"
+        android:strokeColor="#8B7CFF"
+        android:strokeWidth="7"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M37,35 C37,40 43,44 54,44 C65,44 71,40 71,35"
+        android:strokeColor="#8B7CFF"
+        android:strokeWidth="7"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M48.2,56 C48.2,53.2 50.8,51 54,51 C57.2,51 59.8,53.2 59.8,56 C59.8,58.8 57.2,61 54,61 C50.8,61 48.2,58.8 48.2,56 Z"
+        android:fillColor="#4FD1FF" />
+</vector>
