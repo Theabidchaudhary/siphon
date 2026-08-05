@@ -84,7 +84,7 @@ export async function resolveUrl(rawUrl: string): Promise<ResolveResult> {
   if (cached) return refreshTokens(cached);
 
   const info = await extractionGate.run(() =>
-    fetchInfo(detected.canonicalUrl, { playlist: detected.kind === 'playlist' }),
+    fetchInfo(detected.canonicalUrl, detected.platform, { playlist: detected.kind === 'playlist' }),
   );
 
   const result =
@@ -106,6 +106,7 @@ function refreshTokens(result: ResolveResult): ResolveResult {
     ...f,
     downloadUrl: buildDownloadUrl({
       sourceUrl: result.sourceUrl,
+      platform: result.platform,
       title: result.title,
       option: f,
     }),
@@ -129,12 +130,14 @@ function tokenExpiryIso(): string {
 
 function buildDownloadUrl(input: {
   sourceUrl: string;
+  platform: DetectedLink['platform'];
   title: string;
   option: Pick<MediaFormatOption, 'kind' | 'container'> & { selector?: string; id: string };
   selector?: string;
 }): string {
   const ticket: DownloadTicket = {
     u: input.sourceUrl,
+    p: input.platform,
     f: input.selector ?? input.option.selector ?? input.option.id,
     k: input.option.kind,
     c: input.option.container,
@@ -157,7 +160,7 @@ function mapMedia(detected: DetectedLink, info: YtDlpInfo): ResolvedMedia {
   const attach = (options: MediaFormatOption[]): ResolvedFormat[] =>
     options.map(({ selector, ...rest }) => ({
       ...rest,
-      downloadUrl: buildDownloadUrl({ sourceUrl, title, option: rest, selector }),
+      downloadUrl: buildDownloadUrl({ sourceUrl, platform: detected.platform, title, option: rest, selector }),
     }));
 
   return {

@@ -1,4 +1,4 @@
-# Vessel API reference
+# ClipSaver API reference
 
 Base path: `/api/v1`. All responses are JSON unless noted. Errors use a
 uniform envelope:

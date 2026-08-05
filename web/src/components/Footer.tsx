@@ -3,10 +3,10 @@ export function Footer() {
     <footer className="footer">
       <div className="shell footer-inner">
         <span className="legal">
-          Vessel is for saving content you own or have permission to download. Respect each
+          ClipSaver is for saving content you own or have permission to download. Respect each
           platform's terms of service and creators' rights.
         </span>
-        <span>© {new Date().getFullYear()} Vessel</span>
+        <span>© {new Date().getFullYear()} ClipSaver</span>
       </div>
     </footer>
   );

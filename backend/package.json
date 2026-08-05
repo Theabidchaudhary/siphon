@@ -1,7 +1,7 @@
 {
-  "name": "@siphon/backend",
+  "name": "@clipsaver/backend",
   "version": "1.0.0",
-  "description": "Siphon API — media resolution and download streaming service",
+  "description": "ClipSaver API — media resolution and download streaming service",
   "private": true,
   "type": "module",
   "engines": {

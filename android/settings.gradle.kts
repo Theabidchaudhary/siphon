@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Vessel"
+rootProject.name = "ClipSaver"
 include(":app")

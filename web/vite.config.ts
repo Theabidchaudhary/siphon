@@ -6,10 +6,10 @@ export default defineConfig({
   server: {
     port: 5173,
     proxy: {
-      // Local dev: the app talks to a local Siphon API. In production the
+      // Local dev: the app talks to a local ClipSaver API. In production the
       // site and API are served under one origin (see docs/deployment.md).
       '/api': {
-        target: process.env.SIPHON_API_URL ?? 'http://localhost:8787',
+        target: process.env.CLIPSAVER_API_URL ?? 'http://localhost:8787',
         changeOrigin: true,
       },
     },

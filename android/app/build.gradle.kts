@@ -7,22 +7,23 @@ plugins {
 }
 
 android {
-    namespace = "app.vessel"
+    namespace = "app.clipsaver"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "app.vessel"
+        applicationId = "app.clipsaver"
         minSdk = 26
         targetSdk = 34
         versionCode = 1
         versionName = "1.0.0"
 
-        // Baked-in default API — the deployed Vessel backend. Override with
-        // -PsiphonApiBaseUrl=... at build time, or per-install from Settings.
+        // Baked-in default API. There is no shared public ClipSaver backend —
+        // point this at your own deployed instance (see docs/hosting-quickstart.md)
+        // with -PclipsaverApiBaseUrl=... at build time, or per-install from Settings.
         buildConfigField(
             "String",
-            "SIPHON_API_BASE_URL",
-            "\"${project.findProperty("siphonApiBaseUrl") ?: "https://pixxelpulse.onrender.com"}\"",
+            "CLIPSAVER_API_BASE_URL",
+            "\"${project.findProperty("clipsaverApiBaseUrl") ?: "http://localhost:8787"}\"",
         )
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -65,7 +66,7 @@ androidComponents {
         variant.outputs
             .filterIsInstance<com.android.build.api.variant.impl.VariantOutputImpl>()
             .forEach { output ->
-                output.outputFileName.set("Vessel-${android.defaultConfig.versionName}-${variant.name}.apk")
+                output.outputFileName.set("ClipSaver-${android.defaultConfig.versionName}-${variant.name}.apk")
             }
     }
 }

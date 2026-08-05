@@ -11,7 +11,7 @@ describe('sanitizeFileName', () => {
   });
 
   it('falls back for empty input', () => {
-    expect(sanitizeFileName('///')).toBe('vessel-download');
+    expect(sanitizeFileName('///')).toBe('clipsaver-download');
   });
 
   it('keeps unicode titles intact', () => {

@@ -2,6 +2,7 @@ import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { config } from '../config.js';
 import { ApiError } from './errors.js';
+import type { Platform } from './platform.js';
 
 export interface YtDlpFormat {
   format_id: string;
@@ -60,7 +61,7 @@ export const BROWSER_USER_AGENT =
  * Explicit path because the container no longer runs as a dedicated user
  * with a predictable $HOME, and /tmp is always writable.
  */
-export const YTDLP_CACHE_DIR = '/tmp/vessel-ytdlp-cache';
+export const YTDLP_CACHE_DIR = '/tmp/clipsaver-ytdlp-cache';
 
 /**
  * Cookies exported from a logged-in browser (Netscape cookies.txt format).
@@ -77,40 +78,44 @@ function cookieArgs(): string[] {
  * Primary attempt args per platform, tuned for the best balance of success
  * rate and speed. `fallbackPlatformArgs` below supplies a second attempt
  * with a different strategy when this one fails.
+ *
+ * Takes the already-detected Platform rather than re-matching the URL text,
+ * so short-link domains (t.co, fb.watch, youtu.be, ...) that platform.ts
+ * already resolved to a platform still get that platform's args — a
+ * regex-on-the-URL approach here would silently miss them.
  */
-export function platformArgs(url: string): string[] {
-  if (/youtube\.com|youtu\.be/i.test(url)) {
-    return [
-      // Two clients only (not yt-dlp's full client list) — each additional
-      // client is a full extra network round-trip to YouTube's internal
-      // API, so this is the resilience/speed tradeoff point. "tv" tends to
-      // dodge the bot-check wall more often than "web"; player_skip=webpage
-      // skips fetching the HTML page entirely since these clients don't
-      // need it. formats=missing_pot keeps formats that would otherwise be
-      // silently dropped for lacking a PO token — without it, some videos
-      // resolve to zero downloadable formats even though metadata fetch
-      // succeeded, which looks identical to "removed or private" downstream.
-      '--extractor-args', 'youtube:player_client=tv,web;player_skip=webpage;formats=missing_pot',
-      ...cookieArgs(),
-    ];
+export function platformArgs(platform: Platform): string[] {
+  switch (platform) {
+    case 'youtube':
+      return [
+        // Two clients only (not yt-dlp's full client list) — each additional
+        // client is a full extra network round-trip to YouTube's internal
+        // API, so this is the resilience/speed tradeoff point. "tv" tends to
+        // dodge the bot-check wall more often than "web"; player_skip=webpage
+        // skips fetching the HTML page entirely since these clients don't
+        // need it. formats=missing_pot keeps formats that would otherwise be
+        // silently dropped for lacking a PO token — without it, some videos
+        // resolve to zero downloadable formats even though metadata fetch
+        // succeeded, which looks identical to "removed or private" downstream.
+        '--extractor-args', 'youtube:player_client=tv,web;player_skip=webpage;formats=missing_pot',
+        ...cookieArgs(),
+      ];
+    case 'tiktok':
+      return ['--add-header', 'Referer:https://www.tiktok.com/'];
+    case 'twitter':
+      return [
+        '--add-header', 'Referer:https://x.com/',
+        // The syndication API is the unauthenticated embed endpoint; it works
+        // for far more tweets from datacenter IPs than the logged-out graphql
+        // path, which X increasingly gates behind a login wall.
+        '--extractor-args', 'twitter:api=syndication',
+        ...cookieArgs(),
+      ];
+    case 'instagram':
+      return ['--add-header', 'Referer:https://www.instagram.com/', ...cookieArgs()];
+    case 'facebook':
+      return ['--add-header', 'Referer:https://www.facebook.com/', ...cookieArgs()];
   }
-  if (/tiktok\.com/i.test(url)) {
-    return ['--add-header', 'Referer:https://www.tiktok.com/'];
-  }
-  if (/twitter\.com|x\.com/i.test(url)) {
-    return [
-      '--add-header', 'Referer:https://x.com/',
-      // The syndication API is the unauthenticated embed endpoint; it works
-      // for far more tweets from datacenter IPs than the logged-out graphql
-      // path, which X increasingly gates behind a login wall.
-      '--extractor-args', 'twitter:api=syndication',
-      ...cookieArgs(),
-    ];
-  }
-  if (/instagram\.com/i.test(url)) {
-    return ['--add-header', 'Referer:https://www.instagram.com/', ...cookieArgs()];
-  }
-  return [];
 }
 
 /**
@@ -120,14 +125,14 @@ export function platformArgs(url: string): string[] {
  * path in case syndication itself is the thing being rate-limited.
  * Returns null when there's no meaningfully different fallback to try.
  */
-function fallbackPlatformArgs(url: string): string[] | null {
-  if (/youtube\.com|youtu\.be/i.test(url)) {
+function fallbackPlatformArgs(platform: Platform): string[] | null {
+  if (platform === 'youtube') {
     return [
       '--extractor-args', 'youtube:player_client=android,mweb;formats=missing_pot',
       ...cookieArgs(),
     ];
   }
-  if (/twitter\.com|x\.com/i.test(url)) {
+  if (platform === 'twitter') {
     return ['--add-header', 'Referer:https://x.com/', ...cookieArgs()];
   }
   return null;
@@ -216,11 +221,15 @@ async function fetchInfoOnce(url: string, opts: { playlist: boolean }, extraArgs
   }
 }
 
-export async function fetchInfo(url: string, opts: { playlist: boolean }): Promise<YtDlpInfo> {
+export async function fetchInfo(
+  url: string,
+  platform: Platform,
+  opts: { playlist: boolean },
+): Promise<YtDlpInfo> {
   try {
-    return await fetchInfoOnce(url, opts, platformArgs(url));
+    return await fetchInfoOnce(url, opts, platformArgs(platform));
   } catch (firstErr) {
-    const fallback = fallbackPlatformArgs(url);
+    const fallback = fallbackPlatformArgs(platform);
     if (!fallback) throw firstErr;
     try {
       return await fetchInfoOnce(url, opts, fallback);

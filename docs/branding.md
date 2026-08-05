@@ -1,26 +1,27 @@
-# Vessel — Branding & design system
+# ClipSaver — Branding & design system
 
 ## Name
 
-**Vessel** — a calm, real word: something that holds what matters. Fits a
-save/keep tool better than a literal description of the mechanism.
-Lowercase wordmark (`vessel`) for the product surface; capitalized in prose.
+**ClipSaver** — literal on purpose: it says what the app does (saves video
+clips) with no decoding required. Lowercase wordmark (`clipsaver`) for the
+product surface; capitalized in prose.
 
 Tagline: **“Save any video. In seconds.”**
 
 ## Logo & app icon
 
-The mark is a simple open container — two shapes only (an outline, a small
-filled circle for what it holds) so it stays legible at launcher-icon size,
-not just at landing-page scale. Sources of truth:
+The mark reads as "download this video" at a glance: a clip frame with a
+play triangle (the video), feeding into a save arrow and tray (the "save"
+part of ClipSaver) — legible at launcher-icon size, not just landing-page
+scale. Sources of truth:
 
 - `web/public/icon.svg` — 512 px app icon (rounded 116 px tile)
 - `web/src/components/Logo.tsx` — the same mark as an inline React component
 - Android adaptive icon: `android/app/src/main/res/drawable/ic_launcher_foreground.xml`
   over a near-black `#0A0812` background.
 
-The glyph gradient runs iris (`#9D8CFF → #7C6BFF`), the held content is cyan
-(`#46C8FF`).
+The glyph gradient runs iris (`#9D8CFF → #7C6BFF`) into cyan (`#46C8FF`); the
+play triangle is solid cyan.
 
 ## Color
 

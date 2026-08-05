@@ -1,10 +1,10 @@
 # kotlinx.serialization — keep generated serializers for API DTOs
 -keepattributes *Annotation*, InnerClasses
 -dontnote kotlinx.serialization.AnnotationsKt
--keepclassmembers class app.vessel.data.remote.** {
+-keepclassmembers class app.clipsaver.data.remote.** {
     *** Companion;
 }
--keepclasseswithmembers class app.vessel.data.remote.** {
+-keepclasseswithmembers class app.clipsaver.data.remote.** {
     kotlinx.serialization.KSerializer serializer(...);
 }
 

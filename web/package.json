@@ -1,7 +1,7 @@
 {
-  "name": "@siphon/web",
+  "name": "@clipsaver/web",
   "version": "1.0.0",
-  "description": "Siphon web application",
+  "description": "ClipSaver web application",
   "private": true,
   "type": "module",
   "scripts": {

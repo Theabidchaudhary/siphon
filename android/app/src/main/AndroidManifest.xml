@@ -12,12 +12,12 @@
         android:maxSdkVersion="28" />
 
     <application
-        android:name=".SiphonApp"
+        android:name=".ClipSaverApp"
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Siphon"
+        android:theme="@style/Theme.ClipSaver"
         android:usesCleartextTraffic="false"
         android:enableOnBackInvokedCallback="true"
         android:localeConfig="@xml/locales_config"
@@ -27,7 +27,7 @@
             android:name=".MainActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize"
-            android:theme="@style/Theme.Siphon">
+            android:theme="@style/Theme.ClipSaver">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -46,7 +46,7 @@
             android:taskAffinity=""
             android:launchMode="singleInstance"
             android:noHistory="true"
-            android:theme="@style/Theme.Siphon.Share"
+            android:theme="@style/Theme.ClipSaver.Share"
             android:label="@string/share_target_label">
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />

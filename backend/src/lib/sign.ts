@@ -1,5 +1,6 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { ApiError } from './errors.js';
+import type { Platform } from './platform.js';
 
 /**
  * Stateless signed download tokens.
@@ -13,6 +14,13 @@ import { ApiError } from './errors.js';
 export interface DownloadTicket {
   /** Canonical source page URL. */
   u: string;
+  /**
+   * Platform detected at resolve time. Carried in the ticket (rather than
+   * re-derived from `u` at download time) so short-link domains resolved via
+   * platform.ts's host rules — t.co, fb.watch, youtu.be, etc. — still get
+   * that platform's yt-dlp args when the file is actually fetched.
+   */
+  p: Platform;
   /** yt-dlp format selector (e.g. "137+bestaudio", "22", "mp3-320"). */
   f: string;
   /** 'video' | 'audio' | 'image' */
@@ -57,12 +65,15 @@ export function verifyToken(token: string, secret: string, now = Date.now()): Do
     throw ApiError.tokenInvalid();
   }
 
+  const VALID_PLATFORMS: Platform[] = ['youtube', 'instagram', 'tiktok', 'twitter', 'facebook'];
+
   if (
     typeof ticket.u !== 'string' ||
     typeof ticket.f !== 'string' ||
     (ticket.k !== 'video' && ticket.k !== 'audio' && ticket.k !== 'image') ||
     typeof ticket.c !== 'string' ||
-    typeof ticket.e !== 'number'
+    typeof ticket.e !== 'number' ||
+    !VALID_PLATFORMS.includes(ticket.p)
   ) {
     throw ApiError.tokenInvalid();
   }

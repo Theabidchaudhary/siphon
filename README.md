@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="assets/brand/logo.svg" alt="Siphon" width="360" />
+  <img src="assets/brand/logo.svg" alt="ClipSaver" width="360" />
 </p>
 
 <p align="center"><strong>Save any video. In seconds.</strong></p>
 
 <p align="center">
-Siphon is a premium video downloader ecosystem: a SaaS-quality web app, a fully
+ClipSaver is a premium video downloader ecosystem: a SaaS-quality web app, a fully
 native Android app, and a shared API — one brand, one design system, three surfaces.
 </p>
 
@@ -14,7 +14,7 @@ native Android app, and a shared API — one brand, one design system, three sur
 ## What it does
 
 Paste (or share) a link from **YouTube, Instagram, TikTok, X or Facebook** and
-Siphon shows the thumbnail, title and every available rendition — MP4 in each
+ClipSaver shows the thumbnail, title and every available rendition — MP4 in each
 resolution with estimated file sizes, plus MP3/M4A audio extraction. One click
 or tap starts the download. Playlists resolve into a browsable entry list.
 
@@ -26,7 +26,7 @@ or tap starts the download. Playlists resolve into a browsable entry list.
 
 ## The flagship interaction (Android)
 
-Tap **Share** in YouTube/Instagram/TikTok/X/Facebook → pick **Siphon** → a
+Tap **Share** in YouTube/Instagram/TikTok/X/Facebook → pick **ClipSaver** → a
 translucent native bottom sheet appears *over the current app* with thumbnail,
 title, qualities and sizes → tap one → the download starts in the background,
 the sheet closes, and you're still exactly where you were.
@@ -71,13 +71,13 @@ cd android
 ./gradlew :app:testDebugUnitTest
 ```
 
-Release builds read the API base URL from the `siphonApiBaseUrl` Gradle
-property: `./gradlew :app:assembleRelease -PsiphonApiBaseUrl=https://api.example.com`.
+Release builds read the API base URL from the `clipsaverApiBaseUrl` Gradle
+property: `./gradlew :app:assembleRelease -PclipsaverApiBaseUrl=https://api.example.com`.
 
 ## Repository layout
 
 ```
-siphon/
+clipsaver/
 ├── assets/brand/      # logo, app icon (SVG sources of truth)
 ├── backend/           # Fastify API — resolve + signed download streaming
 ├── web/               # React web application
@@ -100,7 +100,7 @@ siphon/
 
 ## Legal
 
-Siphon is a tool for saving content you own or are permitted to download.
+ClipSaver is a tool for saving content you own or are permitted to download.
 Downloading may violate a platform's terms of service or the rights of content
 owners; users are responsible for how they use it. The project ships with
 rate limiting, signed URLs and size caps specifically so operators can run it

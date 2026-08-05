@@ -7,6 +7,7 @@ const SECRET = 'test-secret-of-decent-length';
 function ticket(overrides: Partial<DownloadTicket> = {}): DownloadTicket {
   return {
     u: 'https://www.youtube.com/watch?v=abc',
+    p: 'youtube',
     f: '137+bestaudio/best',
     k: 'video',
     c: 'mp4',
@@ -54,5 +55,10 @@ describe('download token signing', () => {
     expect(() => verifyToken('garbage', SECRET)).toThrowError(ApiError);
     expect(() => verifyToken('a.b.c', SECRET)).toThrowError(ApiError);
     expect(() => verifyToken('', SECRET)).toThrowError(ApiError);
+  });
+
+  it('rejects tickets with a missing or unrecognized platform', () => {
+    const token = signTicket(ticket({ p: 'not-a-real-platform' as DownloadTicket['p'] }), SECRET);
+    expect(() => verifyToken(token, SECRET)).toThrowError(ApiError);
   });
 });

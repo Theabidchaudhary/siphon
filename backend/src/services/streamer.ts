@@ -42,7 +42,7 @@ const CONTENT_TYPES: Record<string, string> = {
  */
 export async function prepareDownload(ticket: DownloadTicket): Promise<PreparedFile> {
   return streamGate.run(async () => {
-    const workDir = await mkdtemp(path.join(tmpdir(), 'vessel-'));
+    const workDir = await mkdtemp(path.join(tmpdir(), 'clipsaver-'));
     const cleanup = () => rm(workDir, { recursive: true, force: true });
 
     try {
@@ -66,7 +66,7 @@ export async function prepareDownload(ticket: DownloadTicket): Promise<PreparedF
       const ext = ticket.c;
       return {
         filePath,
-        fileName: `${sanitizeFileName(ticket.t || 'vessel-download')}.${ext}`,
+        fileName: `${sanitizeFileName(ticket.t || 'clipsaver-download')}.${ext}`,
         contentType: CONTENT_TYPES[ext] ?? 'application/octet-stream',
         sizeBytes: info.size,
         cleanup,
@@ -90,7 +90,7 @@ function buildArgs(ticket: DownloadTicket, workDir: string): string[] {
     '--cache-dir', YTDLP_CACHE_DIR,
     '--no-playlist',
     '--no-mtime',
-    ...platformArgs(ticket.u),
+    ...platformArgs(ticket.p),
     '--max-filesize',
     config.MAX_DOWNLOAD_SIZE_MB > 0 ? `${config.MAX_DOWNLOAD_SIZE_MB}M` : 'infinite',
     '-o',
@@ -127,6 +127,6 @@ export function sanitizeFileName(name: string): string {
       .replace(/\s+/g, ' ')
       .trim()
       .slice(0, 120)
-      .replace(/[. ]+$/g, '') || 'vessel-download'
+      .replace(/[. ]+$/g, '') || 'clipsaver-download'
   );
 }

@@ -1,4 +1,4 @@
-# Vessel — Testing strategy
+# ClipSaver — Testing strategy
 
 ## Layers
 
